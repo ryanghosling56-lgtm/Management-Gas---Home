@@ -6,13 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class produk extends Model
 {
-    protected $table = 'produk';
+    protected $table = 'produks';
     protected $primaryKey = 'id';
     protected $fillable = [
         'nama_produk',
+        'deskripsi',
         'harga',
         'stok',
-        'deskripsi',
         'gambar',
     ];
 
@@ -21,4 +21,10 @@ class produk extends Model
     {
         return $this->hasMany(stok_log::class);
     }
+
+    # Relasi dengan model detail_transaksi ; satu produk bisa muncul di banyak detail_transaksi
+    public function detailTransaksi()
+    {
+        return $this->hasMany(detail_transaksi::class);
+}
 }

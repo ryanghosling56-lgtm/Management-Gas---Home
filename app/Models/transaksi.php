@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class transaksi extends Model
 {
-    protected $table = 'transaksis';
+    protected $table = 'transaksi';
     protected $primaryKey = 'id';
 
     protected $fillable = [
@@ -17,6 +17,12 @@ class transaksi extends Model
         'kembalian',
     ];
 
+    # Relasi dengan model User ; satu transaksi terkait dengan satu user
+    public function users()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     # Relasi dengan model pelanggan ; satu transaksi terkait dengan satu pelanggan
     public function pelanggan()
     {
@@ -24,7 +30,7 @@ class transaksi extends Model
     }
 
     # Relasi dengan model detail_transaksi ; satu transaksi bisa memiliki banyak detail_transaksi
-    public function items()
+    public function detailTransaksi()
     {
         return $this->hasMany(detail_transaksi::class);
     }

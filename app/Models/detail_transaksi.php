@@ -23,4 +23,10 @@ class detail_transaksi extends Model
         return $this->belongsTo(produk::class);
     }
 
+    # Relasi dengan model transaksi
+    public function transaksi()
+    {
+        return $this->belongsTo(transaksi::class);
+    }
+
 }
