@@ -18,7 +18,7 @@ class transaksi extends Model
     ];
 
     # Relasi dengan model User ; satu transaksi terkait dengan satu user
-    public function users()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
@@ -30,7 +30,7 @@ class transaksi extends Model
     }
 
     # Relasi dengan model detail_transaksi ; satu transaksi bisa memiliki banyak detail_transaksi
-    public function detailTransaksi()
+    public function detail_transaksi()
     {
         return $this->hasMany(detail_transaksi::class);
     }

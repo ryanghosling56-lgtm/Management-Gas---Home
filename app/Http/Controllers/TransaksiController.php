@@ -105,7 +105,7 @@ class TransaksiController extends Controller
         return $transaksi->load(['pelanggan', 'user', 'detail_transaksi.produk']);
     });
 
-    return $this->successResponse($transaksi, 'Transaksi berhasil disimpan');
+    return $this->successResponse($transaksi, 'Transaksi berhasil disimpan', 201);
     }
 
 
@@ -114,11 +114,15 @@ class TransaksiController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(transaksi $transaksi, string $id)
+    public function show(string $id)
     {
-        return $this->successResponse(
-            $transaksi->load('pelanggan', 'user', 'detail_transaksi.produk')->findOrFail($id)
-        );
+        $transaksi = transaksi::with('pelanggan', 'user', 'detail_transaksi.produk')->find($id);
+
+        if (!$transaksi) {
+            return $this->errorResponse('Transaksi tidak ditemukan', 404);
+        }
+
+        return $this->successResponse($transaksi);
     }
 
     /**
@@ -136,7 +140,7 @@ class TransaksiController extends Controller
     {
         DB::transaction(function () use ($transaksi) {
             // Kembalikan stok produk
-            foreach ($transaksi->detailTransaksi as $detail) {
+            foreach ($transaksi->detail_transaksi()->get() as $detail) {
                 $produk = produk::find($detail->produk_id);
                 if ($produk) {
                     $produk->increment('stok', $detail->jumlah);
@@ -150,7 +154,7 @@ class TransaksiController extends Controller
                     ]);
                 }
 
-                $transaksi->detailTransaksi()->where('id', $detail->id)->delete();
+                $transaksi->detail_transaksi()->where('id', $detail->id)->delete();
                 $transaksi->delete();
             };
 

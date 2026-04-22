@@ -22,13 +22,13 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Kasir1',
-                'email' => 'kasir1@example.com',
+                'email' => 'kasir1@gaspenjualan.com',
                 'password' => Hash::make('Kasir1gas'),
                 'role' => 'kasir',
             ],
             [
                 'name' => 'Kasir2',
-                'email' => 'kasir2@example.com',
+                'email' => 'kasir2@gaspenjualan.com',
                 'password' => Hash::make('Kasir2gas'),
                 'role' => 'kasir',
             ]

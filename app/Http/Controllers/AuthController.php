@@ -61,7 +61,7 @@ class AuthController extends Controller
 
     }
 
-    //Menampilkan data user yang sedang login
+    //Menampilkan data user yang sedang login / profile
     public function profile(Request $request)
     {
         return $this->successResponse($request->user());
